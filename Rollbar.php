@@ -40,25 +40,25 @@ class Rollbar extends BaseObject
     public function init()
     {
         BaseRollbar::init([
-            'enabled' => $this->enabled,
-            'access_token' => $this->accessToken,
-            'base_api_url' => $this->baseApiUrl,
-            'batch_size' => $this->batchSize,
-            'batched' => $this->batched,
-            'branch' => $this->branch,
-            'code_version' => $this->codeVersion,
-            'environment' => $this->environment,
-            'host' => $this->host,
-            'included_errno' => $this->includedErrno,
-            'logger' => $this->logger,
-            'person_fn' => $this->personFn,
-            'root' => !empty($this->root) ? Yii::getAlias($this->root) : null,
-            'scrub_fields' => $this->scrubFields,
-            'timeout' => $this->timeout,
-            'local_vars_dump' => $this->localVarsDump,
+            'enabled'                   => $this->enabled,
+            'access_token'              => $this->accessToken,
+            'base_api_url'              => $this->baseApiUrl,
+            'batch_size'                => $this->batchSize,
+            'batched'                   => $this->batched,
+            'branch'                    => $this->branch,
+            'code_version'              => $this->codeVersion,
+            'environment'               => $this->environment,
+            'host'                      => $this->host,
+            'included_errno'            => $this->includedErrno,
+            'logger'                    => $this->logger,
+            'person_fn'                 => $this->personFn,
+            'root'                      => !empty($this->root) ? Yii::getAlias($this->root) : null,
+            'scrub_fields'              => $this->scrubFields,
+            'timeout'                   => $this->timeout,
+            'local_vars_dump'           => $this->localVarsDump,
             'capture_error_stacktraces' => $this->captureErrorStacktraces,
-            'proxy' => $this->proxy,
-            'custom' => $this->custom
+            'proxy'                     => $this->proxy,
+            'custom'                    => $this->custom
 
         ], false, false, false);
     }
