@@ -12,7 +12,7 @@ class Rollbar extends BaseObject
     public $accessToken;
     public $baseApiUrl = 'https://api.rollbar.com/api/1/';
     public $batchSize;
-    public $batched;
+    public $batched = false;
     public $branch;
     public $codeVersion;
     public $environment;
@@ -59,7 +59,6 @@ class Rollbar extends BaseObject
             'capture_error_stacktraces' => $this->captureErrorStacktraces,
             'proxy'                     => $this->proxy,
             'custom'                    => $this->custom
-
         ], false, false, false);
     }
 }
