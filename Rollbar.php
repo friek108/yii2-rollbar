@@ -12,7 +12,7 @@ class Rollbar extends BaseObject
     public $accessToken;
     public $baseApiUrl = 'https://api.rollbar.com/api/1/';
     public $batchSize;
-    public $batched = false;
+    public $batched;
     public $branch;
     public $codeVersion;
     public $environment;
@@ -39,26 +39,40 @@ class Rollbar extends BaseObject
 
     public function init()
     {
-        BaseRollbar::init([
-            'enabled'                   => $this->enabled,
-            'access_token'              => $this->accessToken,
-            'base_api_url'              => $this->baseApiUrl,
-            'batch_size'                => $this->batchSize,
-            'batched'                   => $this->batched,
-            'branch'                    => $this->branch,
-            'code_version'              => $this->codeVersion,
-            'environment'               => $this->environment,
-            'host'                      => $this->host,
-            'included_errno'            => $this->includedErrno,
-            'logger'                    => $this->logger,
-            'person_fn'                 => $this->personFn,
-            'root'                      => !empty($this->root) ? Yii::getAlias($this->root) : null,
-            'scrub_fields'              => $this->scrubFields,
-            'timeout'                   => $this->timeout,
-            'local_vars_dump'           => $this->localVarsDump,
-            'capture_error_stacktraces' => $this->captureErrorStacktraces,
-            'proxy'                     => $this->proxy,
-            'custom'                    => $this->custom
-        ], false, false, false);
+        if(!empty($this->root)) {
+            $this->root = Yii::getAlias($this->root);
+        }
+
+        $arrayKeys = [
+            'enabled'                 => 'enabled',
+            'accessToken'             => 'access_token',
+            'baseApiUrl'              => 'base_api_url',
+            'batchSize'               => 'batch_size',
+            'batched'                 => 'batched',
+            'branch'                  => 'branch',
+            'codeVersion'             => 'code_version',
+            'environment'             => 'environment',
+            'host'                    => 'host',
+            'includedErrno'           => 'included_errno',
+            'logger'                  => 'logger',
+            'personFn'                => 'person_fn',
+            'root'                    => 'root',
+            'scrubFields'             => 'scrub_fields',
+            'timeout'                 => 'timeout',
+            'localVarsDump'           => 'local_vars_dump',
+            'captureErrorStacktraces' => 'capture_error_stacktraces',
+            'proxy'                   => 'proxy',
+            'custom'                  => 'custom',
+        ];
+
+        $config     = [];
+        $properties = get_object_vars($this);
+        foreach($properties as $property => $v) {
+            if(isset($arrayKeys[$property]) && isset($this->$property)) {
+                $config[$arrayKeys[$property]] = $this->$property;
+            }
+        }
+
+        BaseRollbar::init($config, false, false, false);
     }
 }
